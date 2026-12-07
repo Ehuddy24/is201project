@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The BYU Experience</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <main>
+        <header class="hero-header" id="top">
+            <h1>The BYU Experince</h1>
+        </header>
+        <h2>Some experinces on BYU campus</h2>
+        <ol>
+            <li>
+                Broad list of classes
+                <ul>
+                    <li>General education</li>
+                    <li>Major courses</li>
+                    <li>Electives</li>
+                </ul>
+            </li>
+            <li>
+                Devotionals
+                <ul>
+                    <li>Educational</li>
+                    <li>Spiritual</li>
+                    <li>Worldwide broadcasted</li>
+                </ul>
+            </li>
+            <li>
+                BYU sports games
+                <ul>
+                    <li>Basketball</li>
+                    <li>Football</li>
+                    <li>Volleyball</li>
+                </ul>
+            </li>
+        </ol>
+
+        <section class="experience-viz" aria-labelledby="experience-viz-title">
+            <h2 id="experience-viz-title">Explore BYU experiences</h2>
+            <div class="viz-controls" role="group" aria-label="Choose an experience category">
+                <button class="viz-filter is-selected" type="button" data-category="classes" aria-pressed="true">Classes</button>
+                <button class="viz-filter" type="button" data-category="devotionals" aria-pressed="false">Devotionals</button>
+                <button class="viz-filter" type="button" data-category="sports" aria-pressed="false">Sports</button>
+            </div>
+            <div class="viz-panel">
+                <div class="viz-heading-row">
+                    <span id="vizCategory">Classes</span>
+                    <strong id="vizCount">3 items</strong>
+                </div>
+                <div class="viz-bars" id="vizBars" role="list" aria-label="Classes visualization"></div>
+                <p id="vizDescription" class="viz-description" aria-live="polite">Explore the different types of classes listed in the BYU experience.</p>
+            </div>
+        </section>
+
+        <section class="experience-viz" aria-labelledby="student-viz-title">
+            <h2 id="student-viz-title">BYU students from around the country and world</h2>
+            <div class="viz-controls" role="group" aria-label="Choose a student reach measure">
+                <button class="student-viz-filter is-selected" type="button" data-measure="students" aria-pressed="true">Student count</button>
+                <button class="student-viz-filter" type="button" data-measure="places" aria-pressed="false">Places represented</button>
+            </div>
+            <div class="viz-panel">
+                <div class="viz-heading-row">
+                    <span id="studentVizMeasure">Student count</span>
+                    <strong id="studentVizTotal">37,874 total</strong>
+                </div>
+                <div class="viz-bars" id="studentVizBars" role="list" aria-label="Student count visualization"></div>
+                <p id="studentVizDescription" class="viz-description" aria-live="polite">Fall 2026 daytime enrollment, comparing U.S. and international students.</p>
+                <small class="viz-source">Source: <a href="https://www.byu.edu/facts-figures" target="_blank" rel="noopener noreferrer">BYU Facts &amp; Figures</a></small>
+            </div>
+        </section>
+
+        <h2>Learn new skills in class!</h2>
+        <p><small>Look at what Elise Hudson made in her IS 201 class</small></p>
+        <a href="css/webapp.html">Open the Candy Jar Challenge</a>
+
+        <h2>Attend BYU vocal point concert or watch online</h2>
+        <p><small>Here is a link to one of their videos</small></p>
+        <a href="https://www.youtube.com/watch?v=gSFiirQXq_M" target="_blank" rel="noopener noreferrer">Watch the Vocal Point video</a>
+
+        <div class="back-to-top">
+            <a href="#top">RISE AND SHOUT!<small>bring back to top</small></a>
+        </div>
+    </main>
+    <script>
+        const experienceData = {
+            classes: {
+                label: "Classes",
+                description: "Explore the different types of classes listed in the BYU experience.",
+                items: ["General education", "Major courses", "Electives"]
+            },
+            devotionals: {
+                label: "Devotionals",
+                description: "Devotionals can be educational, spiritual, and shared worldwide.",
+                items: ["Educational", "Spiritual", "Worldwide broadcasted"]
+            },
+            sports: {
+                label: "Sports",
+                description: "BYU campus sports experiences include these three popular games.",
+                items: ["Basketball", "Football", "Volleyball"]
+            }
+        };
+
+        const vizCategory = document.getElementById("vizCategory");
+        const vizCount = document.getElementById("vizCount");
+        const vizBars = document.getElementById("vizBars");
+        const vizDescription = document.getElementById("vizDescription");
+
+        function updateVisualization(category) {
+            const selected = experienceData[category];
+            vizCategory.textContent = selected.label;
+            vizCount.textContent = `${selected.items.length} items`;
+            vizDescription.textContent = selected.description;
+            vizBars.setAttribute("aria-label", `${selected.label} visualization`);
+            vizBars.innerHTML = selected.items.map((item, index) => `
+                <div class="viz-bar-row" role="listitem">
+                    <span>${item}</span>
+                    <div class="viz-track" aria-hidden="true"><div class="viz-bar" style="width: ${(index + 1) / selected.items.length * 100}%"></div></div>
+                </div>
+            `).join("");
+        }
+
+        document.querySelectorAll(".viz-filter").forEach(button => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".viz-filter").forEach(filter => {
+                    const isSelected = filter === button;
+                    filter.classList.toggle("is-selected", isSelected);
+                    filter.setAttribute("aria-pressed", isSelected);
+                });
+                updateVisualization(button.dataset.category);
+            });
+        });
+
+        updateVisualization("classes");
+
+        const studentReachData = {
+            students: {
+                label: "Student count",
+                total: "37,874 total",
+                description: "Fall 2026 daytime enrollment, comparing U.S. and international students.",
+                items: [
+                    { label: "United States", value: 36568, display: "36,568" },
+                    { label: "International", value: 1306, display: "1,306" }
+                ]
+            },
+            places: {
+                label: "Places represented",
+                total: "153 places",
+                description: "BYU students come from every U.S. state and 103 countries around the world.",
+                items: [
+                    { label: "U.S. states", value: 50, display: "50" },
+                    { label: "Countries", value: 103, display: "103" }
+                ]
+            }
+        };
+
+        const studentVizMeasure = document.getElementById("studentVizMeasure");
+        const studentVizTotal = document.getElementById("studentVizTotal");
+        const studentVizBars = document.getElementById("studentVizBars");
+        const studentVizDescription = document.getElementById("studentVizDescription");
+
+        function updateStudentVisualization(measure) {
+            const selected = studentReachData[measure];
+            const maximum = Math.max(...selected.items.map(item => item.value));
+            studentVizMeasure.textContent = selected.label;
+            studentVizTotal.textContent = selected.total;
+            studentVizDescription.textContent = selected.description;
+            studentVizBars.setAttribute("aria-label", `${selected.label} visualization`);
+            studentVizBars.innerHTML = selected.items.map(item => `
+                <div class="viz-bar-row" role="listitem">
+                    <span>${item.label}</span>
+                    <div class="viz-track" aria-hidden="true"><div class="viz-bar student-viz-bar" style="width: ${item.value / maximum * 100}%"></div></div>
+                    <strong class="viz-value">${item.display}</strong>
+                </div>
+            `).join("");
+        }
+
+        document.querySelectorAll(".student-viz-filter").forEach(button => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".student-viz-filter").forEach(filter => {
+                    const isSelected = filter === button;
+                    filter.classList.toggle("is-selected", isSelected);
+                    filter.setAttribute("aria-pressed", isSelected);
+                });
+                updateStudentVisualization(button.dataset.measure);
+            });
+        });
+
+        updateStudentVisualization("students");
+    </script>
+</body>
+</html>
